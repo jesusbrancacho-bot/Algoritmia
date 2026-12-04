@@ -107,3 +107,43 @@ int main() {
 
     return 0;
 }
+
+/*
+¿Y si la diferencia debe ser exactamente K?
+*/
+
+long long mayorIgual = 0;
+long long mayor = 0;
+
+// Diferencia >= K
+while (i <= medio && j <= fin) {
+
+    if ((long long)arreglo[i] - arreglo[j] >= K) {
+
+        mayorIgual += medio - i + 1;
+        j++;
+
+    }
+    else {
+        i++;
+    }
+}
+
+i = ini;
+j = medio + 1;
+
+// Diferencia > K
+while (i <= medio && j <= fin) {
+
+    if ((long long)arreglo[i] - arreglo[j] > K) {
+
+        mayor += medio - i + 1;
+        j++;
+
+    }
+    else {
+        i++;
+    }
+}
+
+long long contador = mayorIgual - mayor;
